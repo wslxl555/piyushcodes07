@@ -7,49 +7,69 @@ If you want to change the LLM and Embedding model:
 
 you can do it by changing all 'llm' and 'embedding_model' variables present in multiple classes below.
 
-Each llm definition has unique temperature value relevant to the specific class. 
+Each llm definition has unique temperature value relevant to the specific class.
 """
 
 import os
+
 from dotenv import load_dotenv
-from langchain_openai import AzureOpenAIEmbeddings, AzureChatOpenAI
+from langchain_openai import ChatOpenAI, OpenAIEmbeddings
 
 # Load environment variables from .env file
 load_dotenv()
 
+
 class AgentDecisoinConfig:
     def __init__(self):
-        self.llm = AzureChatOpenAI(
-            deployment_name = os.getenv("deployment_name"),  # Replace with your Azure deployment name
-            model_name = os.getenv("model_name"),  # Replace with your Azure model name
-            azure_endpoint = os.getenv("azure_endpoint"),  # Replace with your Azure endpoint
-            openai_api_key = os.getenv("openai_api_key"),  # Replace with your Azure OpenAI API key
-            openai_api_version = os.getenv("openai_api_version"),  # Ensure this matches your API version
-            temperature = 0.1  # Deterministic
+        self.llm = ChatOpenAI(
+            model="gpt-5-nano",
+            # stream_usage=True,
+            # temperature=None,
+            # max_tokens=None,
+            # timeout=None,
+            # reasoning_effort="low",
+            # max_retries=2,
+            # api_key="...",  # If you prefer to pass api key in directly
+            # base_url="...",
+            # organization="...",
+            # other params...
         )
+
 
 class ConversationConfig:
     def __init__(self):
-        self.llm = AzureChatOpenAI(
-            deployment_name = os.getenv("deployment_name"),  # Replace with your Azure deployment name
-            model_name = os.getenv("model_name"),  # Replace with your Azure model name
-            azure_endpoint = os.getenv("azure_endpoint"),  # Replace with your Azure endpoint
-            openai_api_key = os.getenv("openai_api_key"),  # Replace with your Azure OpenAI API key
-            openai_api_version = os.getenv("openai_api_version"),  # Ensure this matches your API version
-            temperature = 0.7  # Creative but factual
+        self.llm = ChatOpenAI(
+            model="gpt-5-nano",
+            # stream_usage=True,
+            # temperature=None,
+            # max_tokens=None,
+            # timeout=None,
+            # reasoning_effort="low",
+            # max_retries=2,
+            # api_key="...",  # If you prefer to pass api key in directly
+            # base_url="...",
+            # organization="...",
+            # other params...
         )
+
 
 class WebSearchConfig:
     def __init__(self):
-        self.llm = AzureChatOpenAI(
-            deployment_name = os.getenv("deployment_name"),  # Replace with your Azure deployment name
-            model_name = os.getenv("model_name"),  # Replace with your Azure model name
-            azure_endpoint = os.getenv("azure_endpoint"),  # Replace with your Azure endpoint
-            openai_api_key = os.getenv("openai_api_key"),  # Replace with your Azure OpenAI API key
-            openai_api_version = os.getenv("openai_api_version"),  # Ensure this matches your API version
-            temperature = 0.3  # Slightly creative but factual
+        self.llm = ChatOpenAI(
+            model="gpt-5-nano",
+            # stream_usage=True,
+            # temperature=None,
+            # max_tokens=None,
+            # timeout=None,
+            # reasoning_effort="low",
+            # max_retries=2,
+            # api_key="...",  # If you prefer to pass api key in directly
+            # base_url="...",
+            # organization="...",
+            # other params...
         )
-        self.context_limit = 20     # include last 20 messsages (10 Q&A pairs) in history
+        self.context_limit = 20  # include last 20 messsages (10 Q&A pairs) in history
+
 
 class RAGConfig:
     def __init__(self):
@@ -67,47 +87,67 @@ class RAGConfig:
         self.chunk_overlap = 50  # Modify based on documents and performance
         # self.embedding_model = "text-embedding-3-large"
         # Initialize Azure OpenAI Embeddings
-        self.embedding_model = AzureOpenAIEmbeddings(
-            deployment = os.getenv("embedding_deployment_name"),  # Replace with your Azure deployment name
-            model = os.getenv("embedding_model_name"),  # Replace with your Azure model name
-            azure_endpoint = os.getenv("embedding_azure_endpoint"),  # Replace with your Azure endpoint
-            openai_api_key = os.getenv("embedding_openai_api_key"),  # Replace with your Azure OpenAI API key
-            openai_api_version = os.getenv("embedding_openai_api_version")  # Ensure this matches your API version
+        self.embedding_model = OpenAIEmbeddings(
+            model="text-embedding-3-large",
+            # With the `text-embedding-3` class
+            # of models, you can specify the size
+            # of the embeddings you want returned.
+            # dimensions=1024
         )
-        self.llm = AzureChatOpenAI(
-            deployment_name = os.getenv("deployment_name"),  # Replace with your Azure deployment name
-            model_name = os.getenv("model_name"),  # Replace with your Azure model name
-            azure_endpoint = os.getenv("azure_endpoint"),  # Replace with your Azure endpoint
-            openai_api_key = os.getenv("openai_api_key"),  # Replace with your Azure OpenAI API key
-            openai_api_version = os.getenv("openai_api_version"),  # Ensure this matches your API version
-            temperature = 0.3  # Slightly creative but factual
+        self.llm = ChatOpenAI(
+            model="gpt-5-nano",
+            # stream_usage=True,
+            # temperature=None,
+            # max_tokens=None,
+            # timeout=None,
+            # reasoning_effort="low",
+            # max_retries=2,
+            # api_key="...",  # If you prefer to pass api key in directly
+            # base_url="...",
+            # organization="...",
+            # other params...
         )
-        self.summarizer_model = AzureChatOpenAI(
-            deployment_name = os.getenv("deployment_name"),  # Replace with your Azure deployment name
-            model_name = os.getenv("model_name"),  # Replace with your Azure model name
-            azure_endpoint = os.getenv("azure_endpoint"),  # Replace with your Azure endpoint
-            openai_api_key = os.getenv("openai_api_key"),  # Replace with your Azure OpenAI API key
-            openai_api_version = os.getenv("openai_api_version"),  # Ensure this matches your API version
-            temperature = 0.5  # Slightly creative but factual
+        self.summarizer_model = ChatOpenAI(
+            model="gpt-5-nano",
+            # stream_usage=True,
+            # temperature=None,
+            # max_tokens=None,
+            # timeout=None,
+            # reasoning_effort="low",
+            # max_retries=2,
+            # api_key="...",  # If you prefer to pass api key in directly
+            # base_url="...",
+            # organization="...",
+            # other params...
         )
-        self.chunker_model = AzureChatOpenAI(
-            deployment_name = os.getenv("deployment_name"),  # Replace with your Azure deployment name
-            model_name = os.getenv("model_name"),  # Replace with your Azure model name
-            azure_endpoint = os.getenv("azure_endpoint"),  # Replace with your Azure endpoint
-            openai_api_key = os.getenv("openai_api_key"),  # Replace with your Azure OpenAI API key
-            openai_api_version = os.getenv("openai_api_version"),  # Ensure this matches your API version
-            temperature = 0.0  # factual
+        self.chunker_model = ChatOpenAI(
+            model="gpt-5-nano",
+            # stream_usage=True,
+            # temperature=None,
+            # max_tokens=None,
+            # timeout=None,
+            # reasoning_effort="low",
+            # max_retries=2,
+            # api_key="...",  # If you prefer to pass api key in directly
+            # base_url="...",
+            # organization="...",
+            # other params...
         )
-        self.response_generator_model = AzureChatOpenAI(
-            deployment_name = os.getenv("deployment_name"),  # Replace with your Azure deployment name
-            model_name = os.getenv("model_name"),  # Replace with your Azure model name
-            azure_endpoint = os.getenv("azure_endpoint"),  # Replace with your Azure endpoint
-            openai_api_key = os.getenv("openai_api_key"),  # Replace with your Azure OpenAI API key
-            openai_api_version = os.getenv("openai_api_version"),  # Ensure this matches your API version
-            temperature = 0.3  # Slightly creative but factual
+        self.response_generator_model = ChatOpenAI(
+            model="gpt-5-nano",
+            # stream_usage=True,
+            # temperature=None,
+            # max_tokens=None,
+            # timeout=None,
+            # reasoning_effort="low",
+            # max_retries=2,
+            # api_key="...",  # If you prefer to pass api key in directly
+            # base_url="...",
+            # organization="...",
+            # other params...
         )
         self.top_k = 5
-        self.vector_search_type = 'similarity'  # or 'mmr'
+        self.vector_search_type = "similarity"  # or 'mmr'
 
         self.huggingface_token = os.getenv("HUGGINGFACE_TOKEN")
 
@@ -121,27 +161,39 @@ class RAGConfig:
         # ADJUST ACCORDING TO ASSISTANT'S BEHAVIOUR BASED ON THE DATA INGESTED:
         self.min_retrieval_confidence = 0.40  # The auto routing from RAG agent to WEB_SEARCH agent is dependent on this value
 
-        self.context_limit = 20     # include last 20 messsages (10 Q&A pairs) in history
+        self.context_limit = 20  # include last 20 messsages (10 Q&A pairs) in history
+
 
 class MedicalCVConfig:
     def __init__(self):
         self.brain_tumor_model_path = "./agents/image_analysis_agent/brain_tumor_agent/models/brain_tumor_segmentation.pth"
         self.chest_xray_model_path = "./agents/image_analysis_agent/chest_xray_agent/models/covid_chest_xray_model.pth"
         self.skin_lesion_model_path = "./agents/image_analysis_agent/skin_lesion_agent/models/checkpointN25_.pth.tar"
-        self.skin_lesion_segmentation_output_path = "./uploads/skin_lesion_output/segmentation_plot.png"
-        self.llm = AzureChatOpenAI(
-            deployment_name = os.getenv("deployment_name"),  # Replace with your Azure deployment name
-            model_name = os.getenv("model_name"),  # Replace with your Azure model name
-            azure_endpoint = os.getenv("azure_endpoint"),  # Replace with your Azure endpoint
-            openai_api_key = os.getenv("openai_api_key"),  # Replace with your Azure OpenAI API key
-            openai_api_version = os.getenv("openai_api_version"),  # Ensure this matches your API version
-            temperature = 0.1  # Keep deterministic for classification tasks
+        self.skin_lesion_segmentation_output_path = (
+            "./uploads/skin_lesion_output/segmentation_plot.png"
         )
+        self.llm = ChatOpenAI(
+            model="gpt-5-nano",
+            # stream_usage=True,
+            # temperature=None,
+            # max_tokens=None,
+            # timeout=None,
+            # reasoning_effort="low",
+            # max_retries=2,
+            # api_key="...",  # If you prefer to pass api key in directly
+            # base_url="...",
+            # organization="...",
+            # other params...
+        )
+
 
 class SpeechConfig:
     def __init__(self):
-        self.eleven_labs_api_key = os.getenv("ELEVEN_LABS_API_KEY")  # Replace with your actual key
-        self.eleven_labs_voice_id = "21m00Tcm4TlvDq8ikWAM"    # Default voice ID (Rachel)
+        self.eleven_labs_api_key = os.getenv(
+            "ELEVEN_LABS_API_KEY"
+        )  # Replace with your actual key
+        self.eleven_labs_voice_id = "21m00Tcm4TlvDq8ikWAM"  # Default voice ID (Rachel)
+
 
 class ValidationConfig:
     def __init__(self):
@@ -151,10 +203,11 @@ class ValidationConfig:
             "WEB_SEARCH_AGENT": False,
             "BRAIN_TUMOR_AGENT": True,
             "CHEST_XRAY_AGENT": True,
-            "SKIN_LESION_AGENT": True
+            "SKIN_LESION_AGENT": True,
         }
         self.validation_timeout = 300
         self.default_action = "reject"
+
 
 class APIConfig:
     def __init__(self):
@@ -164,12 +217,14 @@ class APIConfig:
         self.rate_limit = 10
         self.max_image_upload_size = 5  # max upload size in MB
 
+
 class UIConfig:
     def __init__(self):
         self.theme = "light"
         # self.max_chat_history = 50
         self.enable_speech = True
         self.enable_image_upload = True
+
 
 class Config:
     def __init__(self):
@@ -184,7 +239,10 @@ class Config:
         self.ui = UIConfig()
         self.eleven_labs_api_key = os.getenv("ELEVEN_LABS_API_KEY")
         self.tavily_api_key = os.getenv("TAVILY_API_KEY")
-        self.max_conversation_history = 20  # Include last 20 messsages (10 Q&A pairs) in history
+        self.max_conversation_history = (
+            20  # Include last 20 messsages (10 Q&A pairs) in history
+        )
+
 
 # # Example usage
 # config = Config()
